@@ -1,0 +1,10 @@
+defmodule CedarWeb.LogHTML do
+  @moduledoc """
+  This module contains pages rendered by PageController.
+
+  See the `page_html` directory for all templates available.
+  """
+  use CedarWeb, :html
+
+  embed_templates "log_html/*"
+end

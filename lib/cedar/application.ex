@@ -14,7 +14,8 @@ defmodule Cedar.Application do
       # Start a worker by calling: Cedar.Worker.start_link(arg)
       # {Cedar.Worker, arg},
       # Start to serve requests, typically the last entry
-      CedarWeb.Endpoint
+      CedarWeb.Endpoint,
+      Cedar.Logs
     ]
 
     # See https://hexdocs.pm/elixir/Supervisor.html

@@ -18,12 +18,15 @@ defmodule CedarWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+    resources "/logs", LogController, only: [:create, :show]
   end
 
-  # Other scopes may use custom stacks.
-  # scope "/api", CedarWeb do
-  #   pipe_through :api
-  # end
+  scope "/api", CedarWeb do
+    pipe_through :api
+
+    get "/logs/:id", LogController, :get_text
+    post "/logs/:id", LogController, :add_text
+  end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development
   if Application.compile_env(:cedar, :dev_routes) do
